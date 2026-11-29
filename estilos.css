@@ -638,17 +638,24 @@ body.en-menu #vMenu .modos{margin-top:clamp(10px,2.6vh,30px)}
 body.en-menu .top{margin-bottom:clamp(14px,3.4vh,40px)}
 body.en-menu #vMenu .hero{padding-top:clamp(4px,1.6vh,22px)}
 @media (min-width:880px) and (min-height:600px){
-  body.en-menu .top{margin-bottom:clamp(12px,3vh,40px)}
-  body.en-menu h1{font-size:clamp(2.8rem,min(7.4vw,10.2vh),10rem);margin-bottom:.12em}
-  body.en-menu .hero{gap:clamp(6px,1.5vh,18px);margin-bottom:clamp(14px,3vh,40px)}
-  body.en-menu .hero p{font-size:clamp(1.02rem,min(1.45vw,2.5vh),1.5rem);max-width:70ch}
-  body.en-menu .fan{padding:clamp(8px,2.2vh,28px) 0 clamp(4px,1.2vh,14px)}
-  body.en-menu .fan .fc{--w:clamp(120px,min(13.5vw,19.6vh),360px)}
-  body.en-menu .logo{height:clamp(46px,5.8vh,76px)}
-  body.en-menu .modos{gap:clamp(12px,1.4vw,24px);margin-bottom:0}
-  body.en-menu .modo{padding:clamp(12px,1.3vw,22px);gap:clamp(4px,.8vh,10px)}
-  body.en-menu .modo b{font-size:clamp(1.2rem,1.35vw,2rem)}
-  body.en-menu .modo span.desc{font-size:clamp(.92rem,1vw,1.3rem);line-height:1.4}
+  /* Un solo ritmo: el mismo hueco arriba, entre el título y las tarjetas, y abajo (space-evenly). Los elementos crecen con la altura
+     para que ese hueco sea moderado, y los botones de arriba tienen un tamaño cómodo. */
+  body.en-menu{padding-bottom:0}                                     /* el hueco de abajo es el mismo que los de arriba */
+  body.en-menu .top{margin-bottom:0}
+  body.en-menu #vMenu{justify-content:space-evenly}
+  body.en-menu #vMenu .hero{margin:0;padding-top:0;gap:clamp(6px,1.5vh,18px)}
+  body.en-menu #vMenu .modos{margin:0}
+  body.en-menu h1{font-size:clamp(2.8rem,min(7.8vw,12vh),11rem);margin-bottom:.1em}
+  body.en-menu .hero p{font-size:clamp(1.05rem,min(1.6vw,2.6vh),1.8rem);max-width:70ch}
+  body.en-menu .fan{padding:clamp(8px,2vh,26px) 0 clamp(4px,1vh,12px)}
+  body.en-menu .fan .fc{--w:clamp(120px,min(14vw,22.5vh),400px)}
+  body.en-menu .logo{height:clamp(46px,6.2vh,80px)}
+  body.en-menu .top button.chico{font-size:clamp(.95rem,min(1.3vw,2vh),1.4rem);padding:clamp(8px,1.3vh,16px) clamp(16px,2.3vh,32px)}
+  body.en-menu .modos{gap:clamp(12px,1.4vw,26px)}
+  body.en-menu .modo{padding:clamp(12px,min(1.4vw,2.4vh),26px);gap:clamp(4px,.9vh,12px)}
+  body.en-menu .modo b{font-size:clamp(1.2rem,min(1.5vw,2.5vh),2.1rem)}
+  body.en-menu .modo span.desc{font-size:clamp(.92rem,min(1.08vw,1.85vh),1.35rem);line-height:1.4}
+  body.en-menu .modo .etiquetas>*{font-size:clamp(.62rem,min(.8vw,1.25vh),.9rem)}
 }
 @media (min-width:1100px) and (min-height:600px){
   body.en-menu .modos{grid-template-columns:repeat(5,1fr)}
