@@ -7,8 +7,9 @@ const PANTALLAS = [
   ['escritorio 1280×800', { width: 1280, height: 800 }, { titulo: 90, carta: 165, logo: 46, boton: 44, ritmo: true, maxAbajo: 100, cabe: true }],
   ['escritorio 1600×1001', { width: 1600, height: 1001 }, { titulo: 110, carta: 205, logo: 58, boton: 52, ritmo: true, maxAbajo: 100, cabe: true }],
   ['escritorio 1920×1080', { width: 1920, height: 1080 }, { titulo: 120, carta: 225, logo: 64, boton: 58, ritmo: true, maxAbajo: 100, cabe: true }],
-  ['iPhone en horizontal 844×390', { width: 844, height: 390 }, { titulo: 34, carta: 60, logo: 34, boton: 0, ritmo: false, maxAbajo: 45, cabe: true }],
-  ['iPhone pequeño en horizontal 667×375', { width: 667, height: 375 }, { titulo: 32, carta: 54, logo: 34, boton: 0, ritmo: false, maxAbajo: 45, cabe: true }],
+  ['iPhone en horizontal 844×390', { width: 844, height: 390 }, { titulo: 38, carta: 64, logo: 34, boton: 0, ritmo: false, maxAbajo: 45, cabe: true }],
+  ['iPhone pequeño en horizontal 667×375', { width: 667, height: 375 }, { titulo: 34, carta: 52, logo: 34, boton: 0, ritmo: false, maxAbajo: 45, cabe: true }],
+  ['iPhone SE antiguo en horizontal 568×320', { width: 568, height: 320 }, { titulo: 26, carta: 42, logo: 30, boton: 0, ritmo: false, maxAbajo: 45, cabe: true }],
   ['iPhone en vertical 390×797', { width: 390, height: 797 }, { titulo: 40, carta: 0, logo: 34, boton: 0, ritmo: false, maxAbajo: 45, cabe: false }]
 ];
 
@@ -26,6 +27,7 @@ for (const [nombre, viewport, esperado] of PANTALLAS) {
         const cartas = [...document.querySelectorAll('#vMenu .fan .fc')].map(c => c.getBoundingClientRect().top);
         return { titulo: parseFloat(getComputedStyle(document.querySelector('#vMenu h1')).fontSize), huecoLogoCartas: Math.min(...cartas) - r('#marca').bottom,
                  huecoAbajo: innerHeight - r('#vMenu .modos').bottom, alto: document.documentElement.scrollHeight - innerHeight,
+                 cortados: [...document.querySelectorAll('#vMenu .modo .desc')].filter(e => getComputedStyle(e).display !== 'none' && e.scrollHeight > e.clientHeight + 1).length,
                  carta: document.querySelector('#vMenu .fan .fc').offsetWidth, logo: r('.top .logo').height,
                  huecoHeroModos: r('#vMenu .modos').top - r('#vMenu .hero').bottom, boton: r('.top #credBtn').height, arriba: r('#vMenu .hero').top - r('.top').bottom, medio: r('#vMenu .modos').top - r('#vMenu .hero').bottom, abanicoSobreTitulo: r('#vMenu .fan').bottom <= r('#vMenu h1').top + 6, tituloSobreModos: r('#vMenu h1').bottom <= r('#vMenu .modos').top };
       });
@@ -37,6 +39,7 @@ for (const [nombre, viewport, esperado] of PANTALLAS) {
         expect(Math.abs(d.huecoAbajo - d.medio), 'y el mismo hueco abajo').toBeLessThanOrEqual(4);
         expect(d.medio, 'ningún hueco queda pegado').toBeGreaterThanOrEqual(8);
       }
+      expect(d.cortados, 'ninguna descripción de modo queda cortada').toBe(0);
       expect(d.abanicoSobreTitulo, 'abanico arriba y título debajo (el formato de siempre)').toBe(true);
       expect(d.tituloSobreModos).toBe(true);
       expect(d.titulo, 'tamaño del título').toBeGreaterThanOrEqual(esperado.titulo);

@@ -1058,6 +1058,14 @@
     }
   };
   $('credBtn').onclick = () => $('cred').showModal();
+  /* Pulsar fuera de un menú (cualquier diálogo) lo cierra, igual que la cruz. Solo cuenta si el toque empieza Y acaba fuera del cuadro:
+     arrastrar un deslizador y soltar fuera no lo cierra. En una confirmación equivale a cancelar. */
+  document.querySelectorAll('dialog').forEach(d => {
+    const fuera = e => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+    let empezoFuera = false;
+    d.addEventListener('pointerdown', e => { empezoFuera = e.target === d && fuera(e); });
+    d.addEventListener('click', e => { if (empezoFuera && e.target === d && fuera(e)) d.close(); empezoFuera = false; });
+  });
   // El logo de las dos herraduras también lleva al menú principal (con la misma confirmación si hay carrera).
   $('marca').setAttribute('role', 'button'); $('marca').tabIndex = 0; $('marca').setAttribute('aria-label', 'Ir al menú principal');
   $('marca').onclick = () => $('btnMenu').click();

@@ -116,6 +116,11 @@ El título, el abanico de cartas y las tarjetas de modo se adaptan a la pantalla
 (título grande, sin hueco muerto abajo) y en móvil en horizontal el abanico y el título van en una fila. *Créditos* está
 arriba a la derecha, a un toque desde el inicio.
 
+## Menús
+
+Todos los menús (Ajustes, Créditos, Historial y las confirmaciones) se cierran con la cruz o **pulsando fuera**. En una
+confirmación, pulsar fuera equivale a cancelar. Arrastrar un deslizador y soltar fuera no cierra el menú.
+
 ## Intro
 
 Al abrir la app aparece la doble C (las dos herraduras del logo) en el centro; después las dos herraduras viajan hasta el
